@@ -20,6 +20,19 @@ jobs:
       - run: npm run dist:win
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Pārbaude — palaist aplikāciju un pārbaudīt cilnes
+        shell: pwsh
+        run: |
+          $env:M360_SHOT = "$PWD\shot.png"; $env:M360_SHOT_MS = "15000"
+          $p = Start-Process -FilePath "node_modules\electron\dist\electron.exe" -ArgumentList "." -PassThru
+          if (-not $p.WaitForExit(60000)) { $p.Kill(); throw "aplikācija neaizvērās" }
+          if (Test-Path "shot.png.err") { Get-Content shot.png.err; throw "kļūda" }
+          $j = Get-Content shot.json -Raw | ConvertFrom-Json
+          $j | ConvertTo-Json -Depth 5
+          if ($j.tabs.Count -lt 1) { throw "nav cilņu" }
+          if ($j.ua -notmatch "Matematika360App") { throw "nav aplikācijas UA" }
+          if ($j.tabs[0].url -notmatch "matematika360.com") { throw "lapa neielādējās" }
+          if ($j.bar.height -lt 30) { throw "cilņu josla nav redzama" }
       - uses: actions/upload-artifact@v4
         with:
           name: windows

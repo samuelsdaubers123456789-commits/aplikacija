@@ -1,7 +1,7 @@
 {
   "name": "matematika360-app",
   "productName": "Matemātika 360",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Matemātika 360 — aplikācija moderatoriem",
   "main": "main.js",
   "author": "Matemātika360",
@@ -27,6 +27,8 @@
     },
     "files": [
       "main.js",
+      "bar-preload.js",
+      "tabs.html",
       "offline.html",
       "build/icon.png",
       "package.json"
