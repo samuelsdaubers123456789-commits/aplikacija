@@ -1,0 +1,8 @@
+{
+  "appId": "com.matematika360.app",
+  "appName": "Matemātika 360",
+  "webDir": "www",
+  "server": { "url": "https://matematika360.com/", "cleartext": false },
+  "android": { "appendUserAgent": "Matematika360App/1.0", "allowMixedContent": false },
+  "appendUserAgent": "Matematika360App/1.0"
+}

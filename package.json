@@ -1,0 +1,45 @@
+{
+  "name": "matematika360-app",
+  "productName": "Matemātika 360",
+  "version": "1.0.0",
+  "description": "Matemātika 360 — aplikācija moderatoriem",
+  "main": "main.js",
+  "author": "Matemātika360",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.matematika360.app",
+    "productName": "Matemātika 360",
+    "artifactName": "Matematika360-Setup.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "offline.html",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Matemātika 360"
+    }
+  }
+}
